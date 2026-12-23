@@ -1,0 +1,7 @@
+data/
+__pycache__/
+*.png
+*.zip
+.nojekyll.tmp
+web.csv.gz
+metrics.parquet

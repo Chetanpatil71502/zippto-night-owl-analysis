@@ -1,0 +1,12 @@
+SELECT count(*) FROM clean;
+SELECT city,round(sum(gmv-refund),2) FROM post GROUP BY city ORDER BY 2 DESC;
+SELECT round(100*avg((band='Night')::int),4) FROM post;
+SELECT band,round(avg(gmv),2) FROM post GROUP BY band ORDER BY band;
+SELECT band,round(100*avg(timely::int),4) FROM post GROUP BY band ORDER BY band;
+SELECT band,round(sum(cm)/sum(n),4) FROM ledger GROUP BY band ORDER BY band;
+SELECT city,round(sum(cm)/sum(n),4) FROM ledger WHERE band='Night' GROUP BY city ORDER BY 2 LIMIT 1;
+SELECT round(100*countif(nights>=2)/countif(nights>0),4) FROM users;
+SELECT band,round(100*sum(refund)/sum(gmv),4) FROM post GROUP BY band ORDER BY band;
+SELECT count(*)-count(DISTINCT order_id) FROM raw;
+SELECT countif(ends_with(created_at,'Z')) FROM raw;
+WITH rates AS (SELECT avg(nights) FILTER(arm='free_delivery') f, avg(nights) FILTER(arm='control') c FROM users) SELECT round(f,7),round(c,7),round(100*(f/c-1),4) FROM rates;

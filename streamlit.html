@@ -1,0 +1,7 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Night Owl | Streamlit</title><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@stlite/browser@0.85.1/build/stlite.css"></head>
+<body style="margin:0"><div id="root"><p>Loading Streamlit and Python in this browser. <a href="./">Open the lightweight dashboard</a></p></div>
+<script type="module">
+import {mount} from 'https://cdn.jsdelivr.net/npm/@stlite/browser@0.85.1/build/stlite.js';
+const [code,metrics,experiment]=await Promise.all([fetch('app.py').then(r=>r.text()),fetch('dashboard.csv').then(r=>r.text()),fetch('experiment.csv').then(r=>r.text())]);
+mount({entrypoint:"app.py",files:{"app.py":code.replaceAll("width='stretch'","use_container_width=True"),"dashboard.csv":metrics,"experiment.csv":experiment}},document.getElementById("root"))
+</script></body></html>
