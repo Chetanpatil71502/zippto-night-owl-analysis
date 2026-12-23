@@ -56,28 +56,36 @@ compare('Late minus early','fade')
 tests=pd.DataFrame(stats,columns=['Metric','Free','Control','Delta','Low','High','p'])
 tests.to_csv('experiment.csv',index=False)
 print(tests.round(5).to_string(index=False))
-print(rows("""select countif(r.city<>s.city),countif(ends_with(created_at,'Z') and hour(replace(created_at,'Z','')::timestamp)<4 <> (hour(ist)<4)) from raw r join stores s using(store_id) join events e using(order_id)""".replace('hour(replace','(hour(replace').replace('timestamp)<4','timestamp)<4)')))
-print(weekly.sum().tolist())
-print(rows("select count(*) from clean where hr<4 and dt<date '2026-09-28'"))
-print(rows("select count(*) from raw where is_test"))
-print(rows("select count(*) from raw where status='REFUNDED'"))
-print(rows("select count(*) from raw where status='CANCELLED'"))
-
-weekly_total=weekly.sum().to_numpy()
-forecast=weekly_total[-4:].mean()
-print("Trailing four vs last week MAE", np.mean([abs(weekly_total[i]-weekly_total[i-4:i].mean()) for i in range(4,8)]), np.abs(np.diff(weekly_total[3:])).mean())
-pd.DataFrame({'week_start':pd.date_range('2026-11-23',periods=4,freq='7D'),'orders':forecast}).to_csv('forecast.csv',index=False)
+import insights
+insights.run(u,weekly)
+db.sql("""select
+    count(*) raw_rows, count(*)-count(distinct r.order_id) duplicates,
+    countif(r.city<>s.city) city_changes,
+    countif(ends_with(created_at,'Z')) utc_rows,
+    countif((hour(replace(created_at,'Z','')::timestamp)<4)<>(hour(ist)<4)) reclassified,
+    (select count(*) from events where is_test) test_events,
+    (select count(*) from events where status='CANCELLED' and not is_test) cancelled,
+    (select count(*) from events where status='REFUNDED') refunds,
+    (select count(*) from clean) delivered,
+    (select count(*) from post) post_launch,
+    (select count(*) from idle) empty_nights
+    from raw r join stores s using(store_id) join events e using(order_id)""").df().to_csv('audit.csv',index=False)
 # Compute distinct repeat buyers at every supported filter level before publication.
 summaries=[]
-for level,extra in [('total',[]),('store',['store_id']),('hour',['store_id','hr'])]:
+for level,extra in [('total',[]),('clock',['hr']),('store',['store_id']),('hour',['store_id','hr'])]:
     keys=['city','band','wk','arm']+extra
     for mask in range(16):
-        if level!='total' and mask&1: continue
+        if level in ('store','hour') and mask&1: continue
         dims=[k for i,k in enumerate(keys) if i>=4 or mask&(1<<i)]
         fields=','.join(dims+['customer_id'])
         selected=','.join([f"{k}::varchar as {k}" if k in dims else f"'All' as {k}" for k in ['city','band','wk','arm','store_id','hr']])
-        summaries.append(db.sql(f"""with b as (select {fields},sum(n) n,sum(gmv) gmv,sum(cm) cm,sum(hits) hits from ledger group by all)
+        summaries.append(db.sql(f"""with b as (select {fields},sum(n) n,sum(gmv) gmv,sum(cm) cm,sum(hits) hits,sum(refund) refunds,sum(revenue) revenue,sum(rider) rider,sum(pack) pack,sum(fixed) fixed,sum(fee) fee from ledger group by all)
         select {selected},'{level}' as scope,sum(n)::int orders,sum(gmv) gmv,sum(gmv)/sum(n) aov,sum(cm)/sum(n) margin,
-        100*countif(n>=2)/count(customer_id) repeat_pct,100*sum(hits)/sum(n) ontime,count(customer_id) buyers,sum(cm) cm
+        100*countif(n>=2)/count(customer_id) repeat_pct,100*sum(hits)/sum(n) ontime,count(customer_id) buyers,sum(cm) cm,
+        sum(gmv-refunds) net_gmv,100*sum(refunds)/sum(gmv) refund_rate,sum(refunds) refunded,
+        sum(revenue)/sum(n) revenue,sum(rider)/sum(n) rider,sum(pack)/sum(n) packaging,
+        sum(fixed)/sum(n) fixed,sum(fee)/sum(n) fee
         from b group by all""").df())
-pd.concat(summaries).query('buyers >= 5').sort_values(['scope','city','band','wk','arm','store_id','hr']).to_csv('dashboard.csv',index=False,float_format='%.6f')
+public=pd.concat(summaries).query('buyers >= 5').sort_values(['scope','city','band','wk','arm','store_id','hr'])
+public.to_csv('dashboard.csv',index=False,float_format='%.6f')
+print(public.groupby('scope').size())

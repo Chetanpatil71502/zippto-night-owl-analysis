@@ -1,17 +1,24 @@
 <!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Zippto • Night Owl</title>
 <style>
-*{box-sizing:border-box}body{margin:auto;background:#f2f5f5;color:#182942;font:15px system-ui}header{background:#12263e;color:white;padding:32px 6%}main{margin:24px auto;width:88%;max-width:1280px}a{color:#8ee6d6;margin-right:18px}h1{font-size:clamp(28px,4vw,46px);margin:8px 0;letter-spacing:-1px}small,label{font-weight:650;color:#51647b}header small{color:#80e2d0;letter-spacing:2px}section{display:grid;grid-template-columns:repeat(auto-fit,minmax(152px,1fr));gap:12px;margin:18px 0}article,select{background:white;border:1px solid #dce4e5;border-radius:12px;padding:18px;overflow:auto}select{font:inherit;color:inherit;padding:10px;width:100%;margin:5px 0}strong{display:block;font-size:clamp(19px,1.6vw,28px);margin-top:8px}h3{margin:0 0 12px}table{width:100%;border-collapse:collapse;white-space:nowrap}td,th{text-align:right;padding:10px;border-bottom:1px solid #ebeeee;font-variant-numeric:tabular-nums}td:first-child,th:first-child{text-align:left}.bar{display:grid;grid-template-columns:94px 1fr 95px;align-items:center;min-height:31px;font-size:14px}.bar b{text-align:right}i{height:14px;border-radius:3px}p{line-height:1.6}footer{margin:24px 0;color:#51647b}
+*{box-sizing:border-box}body{margin:auto;background:#f2f5f5;color:#182942;font:15px system-ui}header{background:#12263e;color:white;padding:32px 6%}main{margin:24px auto;width:88%;max-width:1280px}a{color:#8ee6d6;margin-right:18px}h1{font-size:clamp(28px,4vw,46px);margin:8px 0;letter-spacing:-1px}small,label{font-weight:650;color:#51647b}h2{font-size:21px;margin:10px 0}header a{display:inline-block;line-height:2}article p{margin:8px 0;color:#314861}article small{font-size:12px}header small{color:#80e2d0;letter-spacing:2px}section{display:grid;grid-template-columns:repeat(auto-fit,minmax(152px,1fr));gap:12px;margin:18px 0}article,select{background:white;border:1px solid #dce4e5;border-radius:12px;padding:18px;overflow:auto}select{font:inherit;color:inherit;padding:10px;width:100%;margin:5px 0}strong{display:block;font-size:clamp(19px,1.6vw,28px);margin-top:8px}h3{margin:0 0 12px}table{width:100%;border-collapse:collapse;white-space:nowrap}td,th{text-align:right;padding:10px;border-bottom:1px solid #ebeeee;font-variant-numeric:tabular-nums}td:first-child,th:first-child{text-align:left}.bar{display:grid;grid-template-columns:94px 1fr 95px;align-items:center;min-height:31px;font-size:14px}.bar b{text-align:right}i{height:14px;border-radius:3px}p{line-height:1.6}footer{margin:24px 0;color:#51647b}
 </style>
 <header><small>ZIPPTO / NIGHT OWL &nbsp; · &nbsp; 28 SEP – 22 NOV 2026</small><h1>Does midnight delivery pay?</h1>
-<p>Across all cities, nights lost ₹21.52 per order. The fee waiver raised volume 14.86% but cost ₹12.48 per assigned user in night contribution.</p>
-<a href="report.pdf">CFO report</a><a href="streamlit.html">Streamlit app</a><a href="https://github.com/Chetanpatil71502/zippto-night-owl-analysis/blob/main/answers.md">Answers & SQL</a></header>
+<p>Across all cities, nights lost ₹21.52 per order. The fee waiver raised volume 14.855% but cost ₹12.48 per assigned user in night contribution.</p>
+<a href="report.pdf">Report</a><a href="memo.pdf">CFO memo</a><a href="streamlit.html">Streamlit app</a><a href="streamlit.html?view=ask">Ask the data</a><a href="https://github.com/Chetanpatil71502/zippto-night-owl-analysis/blob/main/answers.md">Answers & SQL</a></header>
 <main><section id="filters"></section><div id="status">Loading deliveries…</div><section id="cards"></section>
 <label>Chart metric<select id="metric"></select></label>
 <section style="grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr))"><article><h3>Launch week</h3><div id="weeks"></div></article><article><h3>City</h3><div id="cities"></div></article></section>
+<section style="grid-template-columns:repeat(auto-fit,minmax(min(100%,375px),1fr))">
+<article><small>SELECTED DELIVERIES · ₹ PER ORDER</small><h2>What remains after costs?</h2><div id="bridge" data-label="Contribution waterfall, dashed line at zero"></div><p id="breakeven"></p><small>Goods margin equals 22% of the discounted basket. The dashed line marks break-even.</small></article>
+<article><small>FULL TRIAL · ALL 42,000 USERS</small><h2>The waiver advantage faded</h2><div id="trial" data-label="Free and control night orders per user by week"></div><p><b style="color:#087b72">● Free</b> and <b style="color:#595cbd">● control</b> converged by week eight. The fee waiver reduced contribution in every city.</p><small>Night orders per assigned user · expanded vertical scale</small></article>
+<article><small>NIGHT DEMAND · CITY FILTER ONLY</small><h2>Four weeks from 23 November</h2><div id="outlook" data-label="Observed night orders and four week demand forecast"></div><p id="plan"></p><small>Navy shows recorded orders. Teal shows the baseline and 90% model range. Orange shows the paid scenario. See report for assumptions.</small></article>
+<article><small>ALL ASSIGNED USERS · EIGHT WEEKS</small><h2>Daytime orders per person</h2><div id="days"></div><p>Night buyers placed about as many day orders as other customers. The adjusted gap accounts for prior orders, assignment and city.</p><small>Self-selected groups. Scroll sideways for interval estimates.</small></article>
+</section>
+<article><h3>Night buyers returning by week</h3><small>All cities · each row groups buyers by their first night purchase. Columns measure weeks since that purchase. Blank cells have no follow-up yet.</small><div id="cohort"></div></article><br>
 <article><h3>Store performance</h3><div id="stores"></div></article><br>
 <article><label>Explore placement hours for<select id="store"></select></label><div id="hours"></div></article>
 <footer>Night covers 00:00–03:59 IST. Week 1 starts 28 September. Repeat is the share of buyers with two or more deliveries in the selection. On time includes delivery at the promised minute. Group margins include allocated store costs. Use the full experiment in the report for causal comparisons. Cells with fewer than five buyers are omitted. Bars show magnitude. Red denotes losses.</footer></main>
-<script>
+<script src="charts.js"></script><script>
 const el=id=>document.getElementById(id), names=['Orders','GMV','AOV','CM / order','Repeat','On time'], cols=[0,1,2,3],labels=['City','Hour band','Launch week','Assignment'];
 let data,selected;
 const options=a=>a.map(x=>'<option>'+x+'</option>').join('');
@@ -22,20 +29,20 @@ if(scope!='total'&&i==0)return val=='All'||x[4].slice(1,4)==val.slice(0,3).toUpp
 return i==by&&val=='All'?x[i]!='All':x[i]==val}))}
 function fmt(x,j){return (j>0&&j<4?'₹':'')+x.toLocaleString('en-IN',{maximumFractionDigits:j?2:0,minimumFractionDigits:j>1?2:0})+(j>3?'%':'')}
 function group(rows,i){return rows.map(x=>[x[i],calc(x)]).sort(([a],[b])=>a.localeCompare(b,'en',{numeric:true}))}
-function table(id,t,key){el(id).innerHTML='<table><tr><th>'+key+'</th>'+names.map(x=>'<th>'+x+'</th>').join('')+'</tr>'+t.map(([k,v])=>'<tr><td>'+k+'</td>'+v.map((x,i)=>'<td>'+fmt(x,i)+'</td>').join('')+'</tr>').join('')+'</table>'}
+function table(id,t,key){el(id).innerHTML='<table><tr><th>'+key+'</th>'+names.map(x=>'<th>'+x+'</th>').join('')+'</tr>'+t.map(([k,v])=>'<tr><td>'+k+'</td>'+v.map((x,i)=>'<td style="color:'+(i==3?(x<0?'#ad3e24':'#05786a'):'inherit')+'">'+fmt(x,i)+'</td>').join('')+'</tr>').join('')+'</table>'}
 function detail(){table('hours',group(match('hour').filter(x=>x[4]==el('store').value),5),'Hour IST')}
 function render(){
-selected=match('total')[0];
+selected=match('total')[0];waterfall(selected);demand();
 let j=el('metric').selectedIndex;
-el('status').innerText='Selected deliveries  /  '+cols.map(i=>el('f'+i).value).join(' · ');
+el('status').innerText='Selected deliveries  /  '+cols.map(i=>el('f'+i).value).join(' · ')+'   /   Net GMV '+fmt(+selected[15],1);
 el('cards').innerHTML=calc(selected).map((v,i)=>'<article><small>'+names[i]+'</small><strong style="color:'+(v<0?'#ba4327':'#135e61')+'">'+fmt(v,i)+'</strong></article>').join('');
 for(let [id,col] of [['weeks',2],['cities',0]]){let t=group(match('total',col),col),max=Math.max(...t.map(r=>Math.abs(r[1][j])))||1;
 el(id).innerHTML=t.map(([k,v])=>'<div class="bar">'+(col?'Week ':'')+k+'<i style="background:'+(v[j]<0?'#cc5836':'#108078')+';width:'+Math.abs(v[j])*100/max+'%"></i><b>'+fmt(v[j],j)+'</b></div>').join('')}
 let t=group(match('store'),4);table('stores',t,'Store');let old=el('store').value;el('store').innerHTML=options(t.map(r=>r[0]));if(t.some(r=>r[0]==old))el('store').value=old;detail()}
 async function start(){
-let csv=await (await fetch('dashboard.csv')).text();
+let csv=await (await fetch('dashboard.csv',{cache:'no-cache'})).text();
 data=csv.trim().split(/\r?\n/).slice(1).map(s=>s.split(','));
 el('filters').innerHTML=cols.map((c,i)=>'<label>'+labels[i]+'<select id="f'+c+'">'+options(['All',...Array.from(new Set(data.map(x=>x[c]))).filter(v=>v!='All').sort()])+'</select></label>').join('');
-el('f1').value='Night';el('metric').innerHTML=options(names);el('metric').selectedIndex=3;el('metric').onchange=render;el('filters').onchange=render;el('store').onchange=detail;render()}
+el('f1').value='Night';el('metric').innerHTML=options(names);el('metric').selectedIndex=3;el('metric').onchange=render;el('filters').onchange=render;el('store').onchange=detail;render();await chartData()}
 start().catch(e=>el('status').innerText='Unable to load data. Refresh in a modern browser. '+e)
 </script></html>
