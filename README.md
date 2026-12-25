@@ -2,13 +2,13 @@
 
 **Night delivery lost ₹631,513 over eight weeks.** Each night delivery earned ₹48.71 before fixed store costs of ₹70.23. Restore the ₹25 fee, run a paid pilot in Bengaluru and Mumbai and test a smaller overnight footprint in Gurugram and Hyderabad.
 
-[Live Streamlit dashboard](https://chetanpatil71502.github.io/zippto-night-owl-analysis/streamlit.html) · [Fast dashboard](https://chetanpatil71502.github.io/zippto-night-owl-analysis/) · [Report PDF](report.pdf) · [CFO memo](memo.pdf) · [12 answers with SQL](answers.md)
+[Live Streamlit dashboard](https://zippto-nightowl-insights.streamlit.app/) · [Lightweight backup](https://chetanpatil71502.github.io/zippto-night-owl-analysis/) · [Report PDF](report.pdf) · [CFO memo](memo.pdf) · [12 answers with SQL](answers.md)
 
 ## Start with one store
 
 A store pays ₹2,300 to open for the night. After paying the rider and packaging, each delivery leaves ₹48.71 on average. The store needs 48 deliveries to cover the bill. It averaged about 33.
 
-Open **Performance** in the [dashboard](https://chetanpatil71502.github.io/zippto-night-owl-analysis/streamlit.html). Under the waterfall chart, open **Try a different number of orders**. Move from 47 orders to 48 and watch the amount change sign. That one extra delivery is worth roughly ₹49 only if the basket, fees and delivery costs stay similar.
+Open **Performance** in the [dashboard](https://zippto-nightowl-insights.streamlit.app/). Under the waterfall chart, open **Try a different number of orders**. Move from 47 orders to 48 and watch the amount change sign. That one extra delivery is worth roughly ₹49 only if the basket, fees and delivery costs stay similar.
 
 The [walkthrough notebook](walkthrough.ipynb) shows each calculation with its output. You can read it on GitHub without installing anything.
 
@@ -53,7 +53,7 @@ Ask for one metric at a time. The chat supports the brief's 12 questions, named 
 
 ## Reproduce and audit
 
-Use Python 3.13 in the repository root. Streamlit uses the published aggregates without the raw ZIP. The [Stlite runtime](https://github.com/whitphx/stlite) downloads Python on a first browser visit. For slow connections the fast dashboard uses JavaScript only.
+Use Python 3.13 in the repository root. Streamlit Community Cloud runs app.py using the published aggregates without the raw ZIP. The lightweight backup runs in JavaScript on GitHub Pages.
 
 ~~~sh
 python -m pip install -r requirements.txt

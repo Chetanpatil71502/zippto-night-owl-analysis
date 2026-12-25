@@ -4,6 +4,7 @@ from reportlab.pdfgen.canvas import Canvas
 
 from figures import bridge, heatmap, lines, purple
 
+DASHBOARD = "https://zippto-nightowl-insights.streamlit.app/"
 navy = "#162C46"
 teal = "#08756F"
 red = "#AB4126"
@@ -37,6 +38,9 @@ def page(k, title):
         9,
         teal,
     )
+    link = "Open live dashboard"
+    put(559, 816, link, 9, teal, True, right=True)
+    c.linkURL(DASHBOARD, (559 - c.stringWidth(link, "Helvetica-Bold", 9), 22, 559, 37))
     y = 131
 
 
