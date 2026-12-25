@@ -400,4 +400,27 @@ p(
     10.5,
 )
 end()
+
+# Use the same generated answer table as the repository.
+from pathlib import Path
+
+rows = Path("answers.md").read_text(encoding="utf8").splitlines()[4:]
+assert len(rows) == 12
+for start in (0, 6):
+    page("APPENDIX", f"Business questions {start + 1} to {start + 6}")
+    p("Run model.sql in DuckDB first. Questions 1, 10 and 11 cover the full file. The other answers cover deliveries since launch. CM means contribution margin.")
+    for row in rows[start : start + 6]:
+        number, label, answer, sql = row.split(" | ")
+        h(f"{number}    {label}")
+        if number == "12":
+            free, control, lift = answer.split()
+            answer = f"Orders per assigned user     Free {free}     Control {control}     Lift {lift}%"
+        p(answer, 11)
+        for line in simpleSplit(sql.strip("`"), "Courier", 9, 518):
+            c.setFont("Courier", 9)
+            c.setFillColor(navy)
+            c.drawString(36, 842 - y, line)
+            y += 12
+        y += 23
+    end()
 c.save()
