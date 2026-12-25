@@ -1,0 +1,22 @@
+{
+  "city_labels": 13,
+  "city_p": 0.49248947810412347,
+  "control": 20902,
+  "enabled": 16,
+  "exact_duplicates": 1133,
+  "fee": 25.0,
+  "free": 21098,
+  "goods_rate": 0.22,
+  "lift": 14.854997818945147,
+  "lift_high": 19.8281094210915,
+  "lift_low": 10.088280518827641,
+  "openings": 896,
+  "per_opening": 2300.0,
+  "ratio_p": 0.34134940464450997,
+  "raw_cancelled": 8793,
+  "raw_delivered": 321328,
+  "raw_refunds": 10128,
+  "repeaters": 7687,
+  "store_cost": 2060800.0,
+  "users": 42000
+}
